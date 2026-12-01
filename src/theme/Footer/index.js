@@ -26,7 +26,6 @@ const footerColumns = [
       { label: 'Databases', href: 'https://www.civo.com/public-cloud/databases' },
       { label: 'Load balancers', href: 'https://www.civo.com/public-cloud/load-balancers' },
       { label: 'Block storage', href: 'https://www.civo.com/public-cloud/block-storage' },
-      { label: 'Konstruct IDP', href: 'https://www.civo.com/konstruct' },
     ],
   },
   {
