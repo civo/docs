@@ -19,7 +19,7 @@ Databases on PostgreSQL 14 cannot be upgraded in place. Follow [Migrating Your D
 ## What happens during an upgrade
 
 1. Pre-flight checks run before anything changes. They confirm, among other things, that the database is ready, that the target version is newer and offered in the region, and that every extension you enabled exists for the target version. If a check fails, nothing is upgraded and the response tells you what to fix.
-2. A backup of the database is taken and kept. It is named `pre-upgrade-pg<version>`, counts against your snapshot quota, and is yours to delete once you no longer need it.
+2. A backup of the database is taken and kept. It is normally named `pre-upgrade-pg<version>`; the name carries a suffix when an earlier attempt kept its backup, so use the name the CLI or the API reports. The backup counts against your snapshot quota and is yours to delete once you no longer need it.
 3. The database stops for a few minutes while its data is upgraded.
 4. The database starts on the new version. Replicas re-sync afterwards; until they are back there is no high availability and no read-only endpoint.
 
@@ -105,6 +105,8 @@ The response reports `started` and the `backupName`. Follow the progress in the 
 ## Scheduling the upgrade
 
 An upgrade can be scheduled up to 30 days ahead. The pre-flight checks run when you schedule it. The backup and the upgrade happen at the time you chose, and nothing about the database changes before then. The snapshot quota for the pre-upgrade backup is reserved as soon as the upgrade is scheduled.
+
+Scheduling and cancelling are available in the Civo CLI and the API. Terraform cannot schedule or cancel an upgrade: changing `version` upgrades the database when you apply.
 
 <Tabs groupId="upgrade-postgresql">
 <TabItem value="cli" label="Civo CLI">
