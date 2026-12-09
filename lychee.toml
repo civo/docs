@@ -1,1 +1,5 @@
-exclude = ['https://dev\.mysql\.com/doc/*']
+exclude = [
+  'https://dev\.mysql\.com/doc/*',
+  # Slack answers automated requests with 403 Forbidden, the link works in a browser
+  'https://civo-community\.slack\.com/*',
+]
