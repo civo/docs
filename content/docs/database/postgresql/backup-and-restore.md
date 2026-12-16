@@ -67,6 +67,8 @@ civo database restore postgres-demo --name restore-nightly --backup 20261021-030
 Warning: Are you sure you want to restore db postgres-demo from 20261021-030012F backup (y/N) ? y
 ```
 
+`--name` is required. It names the restore operation, not a database: a restore never creates a new database.
+
 To recover the data without touching the original database, [fork it](./fork.md) instead.
 
 ## Point-in-time restore
@@ -90,4 +92,4 @@ Warning: Are you sure you want to restore db postgres-demo in place to its state
 Restoring database postgres-demo to its state at 2026-10-21T10:00:00Z. Data written after that moment is lost.
 ```
 
-A [major version upgrade](./upgrades.md#postgresql-major-version-upgrades) starts the restore window again from the first backup on the new version.
+A [major version upgrade](./upgrade-major-version.md) starts the restore window again from the first backup on the new version. Backups taken before the upgrade hold data of the previous PostgreSQL version, so do not restore them in place onto the upgraded database. See [Going back to the previous version](./upgrade-major-version.md#going-back-to-the-previous-version).

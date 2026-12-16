@@ -25,7 +25,7 @@ Databases on PostgreSQL 14 cannot be upgraded in place. Follow [Migrating Your D
 
 Things to know before you start:
 
-- **There is no downgrade.** To go back, restore the pre-upgrade backup into a new database.
+- **There is no downgrade.** The only way back is a new database built from the pre-upgrade backup. See [Going back to the previous version](#going-back-to-the-previous-version) before you commit.
 - Point-in-time restore starts again from the first backup taken on the new version. Moments before the upgrade can only be reached through the pre-upgrade backup.
 - Test your application against the new version first. Forking the database and upgrading the fork is a safe way to do it.
 
@@ -164,4 +164,14 @@ curl -X DELETE "https://api.civo.com/v3alpha1/databases/$DATABASE_ID/upgrade-ver
 
 ## If an upgrade fails
 
-A failed upgrade is reported as `Failed` with a message explaining why. The pre-upgrade backup is kept. Once the cause is fixed you can request the upgrade again; if you need the data as it was before the attempt, restore the pre-upgrade backup into a new database.
+A failed upgrade is reported as `Failed` with a message explaining why. The pre-upgrade backup is kept. Once the cause is fixed you can request the upgrade again. If you need the data as it was before the attempt, see [Going back to the previous version](#going-back-to-the-previous-version).
+
+## Going back to the previous version
+
+An upgraded database cannot be moved back to its previous version. The data as it was before the upgrade is in the pre-upgrade backup, which holds a data directory of the previous PostgreSQL version:
+
+- It cannot be restored in place: `civo database restore --backup` restores onto the upgraded database, which runs the new version.
+- Forking with `--target-time` cannot reach it either, because the restore window starts again from the first backup on the new version.
+- `civo database fork` takes the latest backup or a point in time, not a named backup.
+
+To get a database on the previous version with the pre-upgrade data, [contact Civo support](https://www.civo.com/contact) with the database and the backup name. Support restores the backup into a new database, next to the upgraded one. Data written after the upgrade is not in that backup. Keep the backup until you are sure you will not need it.
