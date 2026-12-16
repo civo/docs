@@ -265,12 +265,12 @@ You will need to have set the correct [Civo region](../overview/regions.md) for 
 
 ### Managing your PostgreSQL database from the command line
 
-With Civo CLI v1.6.0 or later you can also back up, restore, fork, configure and upgrade PostgreSQL databases from the command line:
+With Civo CLI v1.6.0 or later you can also back up, restore, fork and configure PostgreSQL databases from the command line, and with v1.8.0 or later upgrade them:
 
 - [Backing up and restoring](postgresql/backup-and-restore.md), including backups to another region and point-in-time restore
 - [Forking](postgresql/fork.md) a database into a new, independent one
 - [Storage, extensions and parameters](postgresql/storage-extensions-parameters.md)
-- [Upgrading](postgresql/upgrades.md) the engine release or the PostgreSQL major version
+- [Upgrading](postgresql/upgrade-major-version.md) to a newer PostgreSQL major version, now or at a scheduled time
 
 ### (OPTIONAL) Connecting your Database to Kubernetes
 

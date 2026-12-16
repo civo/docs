@@ -40,7 +40,10 @@ civo database fork postgres-demo --name postgres-demo-yesterday --target-time 20
 
 ## Choosing the fork's settings
 
-The fork keeps the source's size, node count, network and extensions unless you override them:
+The fork keeps the source's size, node count, network and extensions unless you override them. The firewall and the storage are not copied from the source:
+
+- Without `--firewall`, the fork uses the default firewall of its network, even when the source uses another one. Pass `--firewall` to put a copy of production data behind the same rules as the source.
+- Without `--storage`, every node gets the storage included in the fork's size. If the source's storage was grown, pass `--storage` with at least the source's value, shown as `Storage` by `civo database show`, so that the data fits.
 
 | Flag | Sets |
 |---|---|
