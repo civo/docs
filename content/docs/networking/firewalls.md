@@ -41,6 +41,12 @@ $ civo firewall list
 
 ## Creating a firewall
 
+:::note
+
+Firewall rules accept IPv4 CIDRs only. IPv6 addresses and ranges are not supported.
+
+:::
+
 <Tabs groupId="create-firewall">
 <TabItem value="dashboard" label="Dashboard">
 
